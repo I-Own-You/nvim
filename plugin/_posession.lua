@@ -114,5 +114,5 @@ if true then
 	-- 		layout_config = { width = 0.4, height = 0.4 },
 	-- 	})
 	-- end, { desc = "List sessions cleanly" })
-	vim.keymap.set("n", "<leader>ss", "<cmd>PossessionSave ", { desc = "save session" })
+	vim.keymap.set("n", "<leader>ss", ":PossessionSave ", { desc = "save session" })
 end
