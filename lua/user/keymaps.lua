@@ -43,8 +43,8 @@ vim.keymap.set("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<CR>==", { desc =
 vim.keymap.set("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<CR>==", { desc = "Move line up", silent = true })
 vim.keymap.set("i", "<A-j>", "<C-o><cmd>m .+1<CR><C-o>==", { desc = "Move line down", silent = true })
 vim.keymap.set("i", "<A-k>", "<C-o><cmd>m .-2<CR><C-o>==", { desc = "Move line up", silent = true })
-vim.keymap.set("v", "<A-k>", "<cmd><C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<CR>gv=gv", { desc = "Move selection up", silent = true })
-vim.keymap.set("v", "<A-j>", "<cmd><C-u>execute \"'<,'>move '>+\" . v:count1<CR>gv=gv", { desc = "Move selection down", silent = true })
+vim.keymap.set("v", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<CR>gv=gv", { desc = "Move selection up", silent = true })
+vim.keymap.set("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<CR>gv=gv", { desc = "Move selection down", silent = true })
 
 vim.keymap.set("n", "<leader>ww", "<cmd>set invwrap<CR>", { silent = true, desc = "toggle wrap" })
 
