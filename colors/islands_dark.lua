@@ -70,8 +70,11 @@ local P = {
     panel_guide = "#393b40", -- panel.indent_guide / editor.active_wrap_guide
 
     -- custom colors
-    custom_blue = "#83bfd4",
-    custom_white = "#ffffff"
+    custom_inact_tab_bg = "#650507",
+    custom_inact_tab_fg = "#5c4141",
+    custom_act_tab_bg = "#000000",
+    custom_act_tab_fg = "#50fa7b",
+    custom_green = "#50fa7b"
 }
 
 -- half transparent, blend with zed colors
@@ -131,10 +134,10 @@ local ui = {
     MsgArea = { fg = P.fg, bg = P.bg },
     MsgSeparator = { fg = P.border, bg = P.chrome },
 
-    Cursor = {fg = P.bg, bg = P.custom_blue }, --{ fg = P.bg, bg = P.blue },
-    lCursor = {fg = P.bg, bg = P.custom_blue },--{ fg = P.bg, bg = P.blue },
-    CursorIM = {fg = P.bg, bg = P.custom_blue },--{ fg = P.bg, bg = P.blue },
-    TermCursor = {fg = P.bg, bg = P.custom_blue },--{ fg = P.bg, bg = P.blue },
+    Cursor = {fg = P.bg, bg = P.custom_green }, --{ fg = P.bg, bg = P.blue },
+    lCursor = {fg = P.bg, bg = P.custom_green },--{ fg = P.bg, bg = P.blue },
+    CursorIM = {fg = P.bg, bg = P.custom_green },--{ fg = P.bg, bg = P.blue },
+    TermCursor = {fg = P.bg, bg = P.custom_green },--{ fg = P.bg, bg = P.blue },
     TermCursorNC = { fg = P.bg, bg = P.muted },
 
     CursorLine = { bg = B.cursorline },
@@ -178,8 +181,8 @@ local ui = {
     StatusLineNC = { fg = P.muted, bg = P.chrome },
     StatusLineTerm = { fg = P.fg, bg = P.chrome },
     StatusLineTermNC = { fg = P.muted, bg = P.chrome },
-    TabLine = { fg = P.coment, bg = P.muted },
-    TabLineSel = { fg = P.custom_white, bg = P.blue },
+    TabLine = { fg = P.custom_inact_tab_fg, bg = P.custom_inact_tab_bg },
+    TabLineSel = { fg = P.custom_act_tab_fg, bg = P.custom_act_tab_bg },
     TabLineFill = { bg = P.chrome },
     WinBar = { fg = P.fg, bg = P.bg },
     WinBarNC = { fg = P.muted, bg = P.bg },
@@ -578,7 +581,7 @@ local fzf = {
     FzfLuaPreviewNormal = { fg = P.fg, bg = P.elevated },
     FzfLuaPreviewBorder = { fg = P.border, bg = P.elevated },
     FzfLuaPreviewTitle = { fg = P.blue },
-    FzfLuaCursor = {fg = P.bg, bg = P.custom_blue },--{ fg = P.bg, bg = P.blue },
+    FzfLuaCursor = {fg = P.bg, bg = P.custom_green },--{ fg = P.bg, bg = P.blue },
     FzfLuaCursorLine = { bg = P.sel },
     FzfLuaCursorLineNr = { fg = P.ln_active, bg = P.sel },
     FzfLuaSearch = { bg = B.search_cur },
