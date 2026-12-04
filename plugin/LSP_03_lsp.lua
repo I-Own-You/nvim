@@ -160,7 +160,7 @@ if true then
 			-- "clangd",
 			"lua_ls",
 			"gopls",
-			-- "rust_analyzer",
+			"rust_analyzer",
 			"tsc",
 			"biome",
 		},
@@ -169,14 +169,14 @@ if true then
 	})
 
 	-- vim.lsp.config("clangd", require("lsp.clangd")(on_attach, capabilities))
-	-- vim.lsp.config("rust_analyzer", require("lsp.rust_analyzer")(on_attach, capabilities))
+	vim.lsp.config("rust_analyzer", require("lsp.rust_analyzer")(on_attach, capabilities))
 	-- vim.lsp.config("lua_ls", require("lsp.lua")(on_attach, capabilities))
 	vim.lsp.config("gopls", require("lsp.gopls")(on_attach, capabilities))
 	-- vim.lsp.config("tsc", require("lsp.tsc")(on_attach, capabilities))
 	-- vim.lsp.config("biome", require("lsp.biome")(on_attach, capabilities))
 
 	-- vim.lsp.enable("clangd")
-	-- vim.lsp.enable("rust_analyzer")
+	vim.lsp.enable("rust_analyzer")
 	-- vim.lsp.enable("lua_ls")
 	vim.lsp.enable("gopls")
 	-- vim.lsp.enable("tsc")
