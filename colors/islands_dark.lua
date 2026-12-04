@@ -70,10 +70,10 @@ local P = {
     panel_guide = "#393b40", -- panel.indent_guide / editor.active_wrap_guide
 
     -- custom colors
-    custom_inact_tab_bg = "#650507",
-    custom_inact_tab_fg = "#5c4141",
-    custom_act_tab_bg = "#000000",
-    custom_act_tab_fg = "#50fa7b",
+    custom_inact_tab_bg = "#3b3b3b",
+    custom_inact_tab_fg = "#e4e4ef",
+    custom_act_tab_bg = "#ffdd33",
+    custom_act_tab_fg = "#000000",
     custom_green = "#50fa7b"
 }
 
