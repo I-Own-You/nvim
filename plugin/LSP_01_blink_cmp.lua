@@ -127,7 +127,7 @@ if true then
 				-- border = { "◤", "∿", "◥", "⌇", "◢", "∿", "◣", "⌇" },
 				border = "rounded",
 				scrollbar = false,
-				auto_show = true,
+				auto_show = false,
 			},
 			list = {
 				selection = {
