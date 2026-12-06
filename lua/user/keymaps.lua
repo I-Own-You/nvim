@@ -76,11 +76,6 @@ vim.keymap.set("i", "<C-f>", "<Right>", { silent = true })
 vim.keymap.set("i", "<C-n>", "<Down>", { silent = true })
 vim.keymap.set("i", "<C-p>", "<Up>", { silent = true })
 
-vim.keymap.set("n", "<C-u>", "5k", { silent = true })
-vim.keymap.set("n", "<C-d>", "5j", { silent = true })
-vim.keymap.set("v", "<C-u>", "5k", { silent = true })
-vim.keymap.set("v", "<C-d>", "5j", { silent = true })
-
 vim.keymap.set("n", "<C-e>", "5<C-e>", { silent = true, desc = "" })
 vim.keymap.set("n", "<C-y>", "5<C-y>", { silent = true, desc = "" })         
 vim.keymap.set("v", "<C-e>", "5<C-e>", { silent = true, desc = "" })
