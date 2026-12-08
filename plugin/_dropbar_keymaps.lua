@@ -12,7 +12,9 @@ if true then
                 return
             end
             menu:close()
-            vim.cmd(cmd .. " " .. vim.fn.fnameescape(path))
+            vim.schedule(function() 
+                vim.cmd(cmd .. " " .. vim.fn.fnameescape(path))
+            end)
         end
     end
     
