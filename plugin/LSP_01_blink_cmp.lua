@@ -1,7 +1,6 @@
 if true then
 	vim.pack.add({
 		"https://github.com/rafamadriz/friendly-snippets", -- dep
-		"https://github.com/mikavilpas/blink-ripgrep.nvim", -- dep
 		"https://github.com/xzbdmw/colorful-menu.nvim", -- dep
 		"https://github.com/saghen/blink.lib",
 		"https://github.com/saghen/blink.cmp",
@@ -58,11 +57,6 @@ if true then
 				"fallback",
 			},
 			["<C-s>"] = { "show_signature", "hide_signature", "fallback" },
-			["<C-g>"] = {
-				function(cmp)
-					cmp.show({ providers = { "ripgrep" } })
-				end,
-			},
 			-- ["<C-b>"] = { "scroll_documentation_up", "fallback" },
             -- ["<C-f>"] = { "scroll_documentation_down", "fallback" },
             -- ["<C-u>"] = { "scroll_signature_up", "fallback" },
@@ -149,46 +143,6 @@ if true then
 		sources = {
 			-- default = { "lsp", "path", "snippets", "buffer" },
 			providers = {
-				ripgrep = {
-					module = "blink-ripgrep",
-					name = "Ripgrep",
-					opts = {
-						prefix_min_len = 0,
-						-- project_root_marker = ".git" -- you could specify more: { ".git", "package.json", ".root" }
-						-- fallback_to_regex_highlihgting = true
-						-- toggles = {}, -- toggle plugin with keymap
-						backend = {
-							-- use = "ripgrep", -- ripgrep, gitgrep, gitgrep-or-ripgrep
-							-- customize_icon_highlight = true,
-							ripgrep = {
-								context_size = 5, -- how many lines to show before/after the match in window
-								-- max_filesize = "1M" -- largest file to search against
-								-- project_root_fallback = true -- default to neovim cwd
-								search_casing = "--ignore-case", -- more options rg --help for all the options
-								additional_rg_options = {
-									"--hidden",
-									"--glob=!.git/", -- an example how to filter a folder
-									"--glob=!.node_modules/", -- an example how to filter a folder
-									-- "--glob=!*.log", -- an example how to filter a file
-								}, 
-								-- ignore_paths = {}, -- blink-rigprep specific ignore instead of .gitignore, .rg
-								-- additional_paths = {} -- incude more paths to search agains, like outside root
-							},
-						},
-						-- git_grep = {
-						--     additional_gitgrep_options = {} -- opts for git grep command in clie
-						-- }
-						-- debug = false -- show info in :messages
-					},
-					transform_items = function(_, items)
-						for _, item in ipairs(items) do
-							item.labelDetails = {
-								description = " 󰥨 ",
-							}
-						end
-						return items
-					end,
-				},
 				path = {
 					opts = {
 						show_hidden_files_by_default = true,
