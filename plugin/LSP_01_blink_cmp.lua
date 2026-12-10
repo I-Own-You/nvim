@@ -15,7 +15,7 @@ if true then
 			-- "fallback" should be removed if you have another identic keymap as below somehwere else,
 			-- and its triggering after the blink cmp fire
 			["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
-			["<C-e>"] = { "hide", "fallback" },
+			["<C-y>"] = { "hide", "fallback" },
 			["<CR>"] = { "accept", "fallback" },
 			["<C-p>"] = { "select_prev", "fallback" },
 			["<C-n>"] = { "select_next", "fallback" },
