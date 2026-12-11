@@ -43,9 +43,9 @@ vim.o.incsearch = true
 -- vim.o.colorcolumn = "81"
 vim.o.cursorline = false
 vim.o.cursorlineopt = "number"
-vim.o.number = true
-vim.o.relativenumber = true
-vim.o.numberwidth = 2
+-- vim.o.number = true
+-- vim.o.relativenumber = true
+-- vim.o.numberwidth = 2
 vim.opt.shortmess:append("sI")
 vim.o.signcolumn = "yes"
 vim.o.timeoutlen = 400
