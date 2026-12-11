@@ -31,9 +31,9 @@ vim.keymap.set("n", "<A-S-h>", "<cmd>vertical resize +6<CR>", {silent=true, desc
 vim.keymap.set("n", "<A-S-l>", "<cmd>vertical resize -6<CR>", {silent=true, desc=''})
 
 vim.keymap.set("n", "q", "<Nop>", { silent = true })
+vim.keymap.set("v", "q", "<Nop>", { silent = true })
 
 -- keymap("i", "jk", "<ESC>", { silent = true })
-
 vim.keymap.set("v", "<", "<gv", { silent = true })
 vim.keymap.set("v", ">", ">gv", { silent = true })
 
