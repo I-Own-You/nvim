@@ -5,9 +5,13 @@ if true then
 		"https://github.com/mikavilpas/yazi.nvim",
 	})
 
-	require("yazi").setup({
-		floating_window_scaling_factor = 0.8,
-	})
+    require("yazi").setup({
+        floating_window_scaling_factor = 0.8,
+        open_for_directories = true, -- instead of netrw
+        init = function()
+            vim.g.loaded_netrwPlugin = 1
+        end,
+    })
 
 	vim.keymap.set("n", "<leader>e", function()
 		require("yazi").yazi()
