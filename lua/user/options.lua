@@ -56,5 +56,5 @@ vim.o.laststatus = 3 -- https://github.com/neovim/neovim/pull/17266, customizati
 vim.o.sessionoptions = "curdir,folds,globals,help,tabpages,terminal,winsize"
 vim.opt.whichwrap:append("<>[]hl")
 
--- remove the user command as well if you remove this
+-- TODO: remove the user command as well if you remove this
 vim.o.tabline = "%!v:lua.require('user.utility_functions').my_tab_line()"
