@@ -532,7 +532,6 @@ local gs = {
     GitSignsDeleteVirtLnInLine = { bg = B.word_del },
     GitSignsVirtLnum = { fg = P.ln },
     GitSignsCurrentLineBlame = { fg = P.muted, italic = true },
-    -- staged: производные (приглушённые версии version_control.*)
     GitSignsStagedAdd = { fg = over("#6aab7380", P.bg) },
     GitSignsStagedChange = { fg = over("#56a8f580", P.bg) },
     GitSignsStagedDelete = { fg = over("#f7546480", P.bg) },
@@ -965,7 +964,7 @@ set("DropBarCurrentContext", { bg = P.sel })
 set("DropBarIconUISeparator", { fg = P.muted })
 
 -- ---------------------------------------------------------------------------
--- terminal buffers: terminal.background (#191a1c) вместо editor.background
+-- terminal buffers: terminal.background (#191a1c) instead editor.background
 -- ---------------------------------------------------------------------------
 set("IslandsTerminal", { fg = P.fg, bg = P.chrome })
 local aug = vim.api.nvim_create_augroup("IslandsDarkTerminal", { clear = true })
@@ -1246,7 +1245,7 @@ package.loaded["islands-dark"] = {
             --     set(name, opts)
             -- end
 
-            -- snacks.nvim (то, что не подхватывается через NormalFloat/Special) --------
+            -- snacks.nvim (if its not done trhough  NormalFloat/Special) --------
             -- set("SnacksNormal", { fg = P.fg, bg = P.elevated })
             -- set("SnacksWinBar", { fg = P.fg, bg = P.elevated })
             -- set("SnacksDashboardHeader", { fg = P.blue })
