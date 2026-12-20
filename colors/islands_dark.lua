@@ -757,12 +757,28 @@ end
 
 -- oil.nvim -----------------------------------------------------------------
 local oil = {
-    OilDir = { fg = P.blue },
+    -- names
+    OilDir = { fg = P.blue, bold = true },
     OilDirIcon = { fg = P.blue },
-    OilLink = { fg = P.cyan },
-    OilLinkTarget = { fg = P.muted },
     OilFile = { fg = P.fg },
+    OilLink = { fg = P.cyan },
+    OilLinkTarget = { fg = P.muted, italic = true },
     OilSocket = { fg = P.magenta },
+    OilOrphanLink = { fg = P.red },
+    OilOrphanLinkTarget = { fg = P.red, italic = true },
+
+    -- hidden files (dotfiles)
+    OilHidden = { fg = P.muted },
+    OilDirHidden = { fg = P.comment },
+    OilFileHidden = { fg = P.muted },
+    OilLinkHidden = { fg = P.muted },
+    OilSocketHidden = { fg = P.muted },
+    OilLinkTargetHidden = { fg = P.disabled, italic = true },
+    OilOrphanLinkHidden = { fg = P.muted },
+    OilOrphanLinkTargetHidden = { fg = P.disabled, italic = true },
+    OilEmpty = { fg = P.disabled },
+
+    -- pending actions
     OilCreate = { fg = P.green },
     OilDelete = { fg = P.red },
     OilMove = { fg = P.cyan },
@@ -772,6 +788,32 @@ local oil = {
     OilPurge = { fg = P.red },
     OilTrash = { fg = P.red },
     OilTrashSourcePath = { fg = P.muted },
+
+    -- columns: eza style
+    OilPermissionNone = { fg = P.disabled },
+    OilPermissionRead = { fg = P.yellow },
+    OilPermissionWrite = { fg = P.red },
+    OilPermissionExecute = { fg = P.green },
+    OilPermissionSetuid = { fg = P.magenta },
+    OilPermissionSetgid = { fg = P.magenta },
+    OilPermissionSticky = { fg = P.magenta },
+
+    OilTypeDir = { fg = P.blue, bold = true },
+    OilTypeFile = { fg = P.disabled },
+    OilTypeLink = { fg = P.cyan },
+    OilTypeFifo = { fg = P.orange },
+    OilTypeSocket = { fg = P.magenta },
+
+    OilSize = { fg = P.green, bold = true },
+    OilMtime = { fg = P.blue },
+    OilAtime = { fg = P.cyan },
+    OilCtime = { fg = P.orange },
+    OilBirthtime = { fg = P.magenta },
+    
+    OilWinbarIcon = { fg = P.blue },
+    OilWinbarDim = { fg = P.muted },
+    OilWinbarSep = { fg = P.disabled },
+    OilWinbarCurrent = { fg = P.blue, bold = true },
 }
 for name, opts in pairs(oil) do
     set(name, opts)

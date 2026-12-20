@@ -1,4 +1,4 @@
-if true then
+if false then
 	vim.pack.add({
 		"https://github.com/nvim-lua/plenary.nvim", -- dep
 		"https://github.com/mikavilpas/yazi.nvim",
