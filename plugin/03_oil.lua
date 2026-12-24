@@ -17,13 +17,16 @@ if true then
             -- "birthtime", -- time when file was created
         },
         delete_to_trash = true, -- deleted files go to trash
+        preview_win = {
+            preview_method = "scratch",
+        },
         keymaps = {
             ["g?"] = { "actions.show_help", mode = "n" },
             ["<CR>"] = "actions.select",
             ["<C-v>"] = { "actions.select", opts = { vertical = true } },
             ["<C-s>"] = { "actions.select", opts = { horizontal = true } },
             ["<C-t>"] = { "actions.select", opts = { tab = true } },
-            ["<C-p>"] = "actions.preview",
+            ["<C-space>"] = "actions.preview",
             ["<C-c>"] = { "actions.close", mode = "n" },
             ["<C-l>"] = "actions.refresh",
             ["-"] = { "actions.parent", mode = "n" },
@@ -35,6 +38,10 @@ if true then
             ["gx"] = "actions.open_external",
             ["g."] = { "actions.toggle_hidden", mode = "n" },
             ["g\\"] = { "actions.toggle_trash", mode = "n" },
+            ["<C-j>"] = "actions.preview_scroll_down",
+            ["<C-k>"] = "actions.preview_scroll_up",
+            ["<C-h>"] = "actions.preview_scroll_left",
+            ["<C-l>"] = "actions.preview_scroll_right",
             ["gd"] = {
                 desc = "Toggle file detail view",
                 callback = function()
