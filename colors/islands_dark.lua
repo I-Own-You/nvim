@@ -834,7 +834,7 @@ local wk = {
     WhichKeyIconCyan = { fg = P.cyan },
     WhichKeyIconGreen = { fg = P.green },
     WhichKeyIconGrey = { fg = P.muted },
-    WhichKeyIconmagenta = { fg = P.orange },
+    WhichKeyIconOrange = { fg = P.magenta },
     WhichKeyIconPurple = { fg = P.magenta },
     WhichKeyIconRed = { fg = P.red },
     WhichKeyIconYellow = { fg = P.yellow },
@@ -876,8 +876,12 @@ set("TinyInlineDiagnosticVirtualTextArrow", { fg = P.disabled })
 
 -- rainbow-delimiters
 local rainbow = {
-    RainbowDelimiterRed = P.red, RainbowDelimiterYellow = P.yellow, RainbowDelimiterBlue = P.blue,
-    RainbowDelimitermagenta = P.orange, RainbowDelimiterGreen = P.green, RainbowDelimiterViolet = P.magenta,
+    RainbowDelimiterRed = P.red,
+    RainbowDelimiterYellow = P.yellow,
+    RainbowDelimiterBlue = P.blue,
+    RainbowDelimiterOrange = P.blue,
+    RainbowDelimiterGreen = P.green,
+    RainbowDelimiterViolet = P.magenta,
     RainbowDelimiterCyan = P.cyan,
 }
 for name, color in pairs(rainbow) do
