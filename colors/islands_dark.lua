@@ -304,7 +304,7 @@ local ts = {
     ["@number.float"] = { fg = P.custom_act_tab_bg },
 
     ["@type"] = { fg = P.fg },
-    ["@type.builtin"] = { fg = P.fg },
+    ["@type.builtin"] = { fg = P.magenta },
     ["@type.definition"] = { fg = P.fg },
     ["@type.qualifier"] = { fg = P.magenta },
 
@@ -915,7 +915,7 @@ set("DapLogPoint", { fg = P.blue })
 set("DapStopped", { fg = P.green })
 set("DapStoppedLine", { bg = B.ok_bg })
 set("DapUIScope", { fg = P.blue })
-set("DapUIType", { fg = P.fg })
+set("DapUIType", { fg = P.magenta })
 set("DapUIValue", { fg = P.cyan })
 set("DapUIVariable", { fg = P.fg })
 set("DapUIModifiedValue", { fg = P.blue, bold = true })
