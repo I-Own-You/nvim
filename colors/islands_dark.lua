@@ -305,7 +305,7 @@ local ts = {
 
     ["@type"] = { fg = P.fg },
     ["@type.builtin"] = { fg = P.magenta },
-    ["@type.definition"] = { fg = P.fg },
+    ["@type.definition"] = { fg = P.magenta },
     ["@type.qualifier"] = { fg = P.magenta },
 
     ["@attribute"] = { fg = P.olive },
@@ -616,7 +616,7 @@ local kinds = {
     Enum = P.teal, Keyword = P.magenta, Snippet = P.green, Color = P.magenta,
     File = P.fg, Reference = P.fg, Folder = P.blue, EnumMember = P.magenta,
     Constant = P.magenta, Struct = P.fg, Event = P.yellow, Operator = P.fg,
-    TypeParameter = P.fg, Copilot = P.green, Codeium = P.green, Supermaven = P.green,
+    TypeParameter = P.magenta, Copilot = P.green, Codeium = P.green, Supermaven = P.green,
     TabNine = P.green, Namespace = P.fg, Package = P.fg, String = P.green,
     Number = P.custom_act_tab_bg, Boolean = P.magenta, Array = P.fg, Object = P.fg, Key = P.magenta, Null = P.magenta,
 }
