@@ -48,9 +48,8 @@ local P = {
     red = "#f75464", -- error, deleted
     green = "#6aab73", -- string, success, created
     yellow = "#e0bb65", -- warning
-    magenta = "#c77dbb", -- constant, property, conflict
+    magenta = "#c77dbb", -- constant, property, conflict, keyword, boolean, tag, escape
     cyan = "#2aacb8", -- number, renamed
-    orange = "#cf8e6d", -- keyword, boolean, tag, escape
     teal = "#bcbec4", -- syntax.enum
     olive = "#b3ae60", -- syntax.attribute
     comment = "#7a7e85", -- syntax.comment, syntax.predictive
@@ -74,7 +73,7 @@ local P = {
     custom_inact_tab_fg = "#e4e4ef",
     custom_act_tab_bg = "#ffdd33",
     custom_act_tab_fg = "#000000",
-    custom_green = "#50fa7b"
+    custom_cursor_color = "#ffdd33"
 }
 
 -- half transparent, blend with zed colors
@@ -134,10 +133,10 @@ local ui = {
     MsgArea = { fg = P.fg, bg = P.bg },
     MsgSeparator = { fg = P.border, bg = P.chrome },
 
-    Cursor = {fg = P.bg, bg = P.custom_green }, --{ fg = P.bg, bg = P.blue },
-    lCursor = {fg = P.bg, bg = P.custom_green },--{ fg = P.bg, bg = P.blue },
-    CursorIM = {fg = P.bg, bg = P.custom_green },--{ fg = P.bg, bg = P.blue },
-    TermCursor = {fg = P.bg, bg = P.custom_green },--{ fg = P.bg, bg = P.blue },
+    Cursor = {fg = P.bg, bg = P.custom_cursor_color }, --{ fg = P.bg, bg = P.blue },
+    lCursor = {fg = P.bg, bg = P.custom_cursor_color },--{ fg = P.bg, bg = P.blue },
+    CursorIM = {fg = P.bg, bg = P.custom_cursor_color },--{ fg = P.bg, bg = P.blue },
+    TermCursor = {fg = P.bg, bg = P.custom_cursor_color },--{ fg = P.bg, bg = P.blue },
     TermCursorNC = { fg = P.bg, bg = P.muted },
 
     CursorLine = { bg = B.cursorline },
@@ -240,32 +239,32 @@ local legacy = {
     Constant = { fg = P.magenta, italic = true },
     String = { fg = P.green },
     Character = { fg = P.green },
-    Number = { fg = P.cyan },
+    Number = { fg = P.custom_act_tab_bg },
     Float = { fg = P.cyan },
-    Boolean = { fg = P.orange },
+    Boolean = { fg = P.magenta },
     Identifier = { fg = P.fg },
     Function = { fg = P.blue },
-    Statement = { fg = P.orange },
-    Conditional = { fg = P.orange },
-    Repeat = { fg = P.orange },
+    Statement = { fg = P.magenta },
+    Conditional = { fg = P.magenta },
+    Repeat = { fg = P.magenta },
     Label = { fg = P.blue },
     Operator = { fg = P.fg },
-    Keyword = { fg = P.orange },
-    Exception = { fg = P.orange },
-    PreProc = { fg = P.orange },
-    Include = { fg = P.orange },
-    Define = { fg = P.orange },
-    Macro = { fg = P.orange },
-    PreCondit = { fg = P.orange },
+    Keyword = { fg = P.magenta },
+    Exception = { fg = P.magenta },
+    PreProc = { fg = P.magenta },
+    Include = { fg = P.magenta },
+    Define = { fg = P.magenta },
+    Macro = { fg = P.magenta },
+    PreCondit = { fg = P.magenta },
     Type = { fg = P.fg },
-    StorageClass = { fg = P.orange },
-    Structure = { fg = P.orange },
-    Typedef = { fg = P.orange },
-    Special = { fg = P.orange },
-    SpecialChar = { fg = P.orange },
-    Tag = { fg = P.orange },
+    StorageClass = { fg = P.magenta },
+    Structure = { fg = P.magenta },
+    Typedef = { fg = P.magenta },
+    Special = { fg = P.magenta },
+    SpecialChar = { fg = P.magenta },
+    Tag = { fg = P.magenta },
     Delimiter = { fg = P.fg },
-    Debug = { fg = P.orange },
+    Debug = { fg = P.magenta },
 }
 for name, opts in pairs(legacy) do
     set(name, opts)
@@ -276,9 +275,9 @@ end
 -- ---------------------------------------------------------------------------
 local ts = {
     ["@variable"] = { fg = P.fg },
-    ["@variable.builtin"] = { fg = P.orange }, -- syntax.variable.special
+    ["@variable.builtin"] = { fg = P.magenta }, -- syntax.variable.special
     ["@variable.parameter"] = { fg = P.fg },
-    ["@variable.parameter.builtin"] = { fg = P.orange },
+    ["@variable.parameter.builtin"] = { fg = P.magenta },
     ["@variable.member"] = { fg = P.magenta }, -- syntax.property
 
     ["@constant"] = { fg = P.magenta, italic = true },
@@ -292,22 +291,22 @@ local ts = {
     ["@string"] = { fg = P.green },
     ["@string.documentation"] = { fg = P.green },
     ["@string.regexp"] = { fg = P.regex },
-    ["@string.escape"] = { fg = P.orange },
+    ["@string.escape"] = { fg = P.magenta },
     ["@string.special"] = { fg = P.str_special },
-    ["@string.special.symbol"] = { fg = P.orange },
+    ["@string.special.symbol"] = { fg = P.magenta },
     ["@string.special.path"] = { fg = P.str_special },
     ["@string.special.url"] = { fg = P.blue },
     ["@character"] = { fg = P.green },
-    ["@character.special"] = { fg = P.orange },
+    ["@character.special"] = { fg = P.magenta },
 
-    ["@boolean"] = { fg = P.orange },
-    ["@number"] = { fg = P.cyan },
-    ["@number.float"] = { fg = P.cyan },
+    ["@boolean"] = { fg = P.magenta },
+    ["@number"] = { fg = P.custom_act_tab_bg },
+    ["@number.float"] = { fg = P.custom_act_tab_bg },
 
     ["@type"] = { fg = P.fg },
     ["@type.builtin"] = { fg = P.fg },
     ["@type.definition"] = { fg = P.fg },
-    ["@type.qualifier"] = { fg = P.orange },
+    ["@type.qualifier"] = { fg = P.magenta },
 
     ["@attribute"] = { fg = P.olive },
     ["@attribute.builtin"] = { fg = P.olive },
@@ -322,21 +321,21 @@ local ts = {
     ["@constructor"] = { fg = P.blue },
     ["@operator"] = { fg = P.fg },
 
-    ["@keyword"] = { fg = P.orange },
-    ["@keyword.coroutine"] = { fg = P.orange },
-    ["@keyword.function"] = { fg = P.orange },
-    ["@keyword.operator"] = { fg = P.orange },
-    ["@keyword.import"] = { fg = P.orange },
-    ["@keyword.type"] = { fg = P.orange },
-    ["@keyword.modifier"] = { fg = P.orange },
-    ["@keyword.repeat"] = { fg = P.orange },
-    ["@keyword.return"] = { fg = P.orange },
-    ["@keyword.debug"] = { fg = P.orange },
-    ["@keyword.exception"] = { fg = P.orange },
-    ["@keyword.conditional"] = { fg = P.orange },
-    ["@keyword.conditional.ternary"] = { fg = P.orange },
-    ["@keyword.directive"] = { fg = P.orange }, -- syntax.preproc
-    ["@keyword.directive.define"] = { fg = P.orange },
+    ["@keyword"] = { fg = P.magenta },
+    ["@keyword.coroutine"] = { fg = P.magenta },
+    ["@keyword.function"] = { fg = P.magenta },
+    ["@keyword.operator"] = { fg = P.magenta },
+    ["@keyword.import"] = { fg = P.magenta },
+    ["@keyword.type"] = { fg = P.magenta },
+    ["@keyword.modifier"] = { fg = P.magenta },
+    ["@keyword.repeat"] = { fg = P.magenta },
+    ["@keyword.return"] = { fg = P.magenta },
+    ["@keyword.debug"] = { fg = P.magenta },
+    ["@keyword.exception"] = { fg = P.magenta },
+    ["@keyword.conditional"] = { fg = P.magenta },
+    ["@keyword.conditional.ternary"] = { fg = P.magenta },
+    ["@keyword.directive"] = { fg = P.magenta }, -- syntax.preproc
+    ["@keyword.directive.define"] = { fg = P.magenta },
 
     ["@punctuation"] = { fg = P.fg },
     ["@punctuation.delimiter"] = { fg = P.fg },
@@ -351,8 +350,8 @@ local ts = {
     ["@comment.note"] = { fg = P.comment, italic = true },
 
     ["@markup"] = { fg = P.fg },
-    ["@markup.strong"] = { fg = P.orange, bold = true }, -- syntax.emphasis.strong
-    ["@markup.italic"] = { fg = P.orange, italic = true }, -- syntax.emphasis
+    ["@markup.strong"] = { fg = P.magenta, bold = true }, -- syntax.emphasis.strong
+    ["@markup.italic"] = { fg = P.magenta, italic = true }, -- syntax.emphasis
     ["@markup.strikethrough"] = { strikethrough = true },
     ["@markup.underline"] = { underline = true },
     ["@markup.heading"] = { fg = P.blue, bold = true }, -- syntax.title
@@ -377,8 +376,8 @@ local ts = {
     ["@diff.minus"] = { fg = P.red },
     ["@diff.delta"] = { fg = P.blue },
 
-    ["@tag"] = { fg = P.orange },
-    ["@tag.builtin"] = { fg = P.orange },
+    ["@tag"] = { fg = P.magenta },
+    ["@tag.builtin"] = { fg = P.magenta },
     ["@tag.attribute"] = { fg = P.olive },
     ["@tag.delimiter"] = { fg = P.fg },
 
@@ -441,9 +440,9 @@ end
 -- LSP: semantic tokens, references, inlay hints, code lens
 -- ---------------------------------------------------------------------------
 set("@lsp.type.enum", { fg = P.teal }) -- syntax.enum
-set("@lsp.type.enumMember", { fg = P.orange }) -- syntax.variant
-set("@lsp.type.selfKeyword", { fg = P.orange })
-set("@lsp.type.selfTypeKeyword", { fg = P.orange })
+set("@lsp.type.enumMember", { fg = P.magenta }) -- syntax.variant
+set("@lsp.type.selfKeyword", { fg = P.magenta })
+set("@lsp.type.selfTypeKeyword", { fg = P.magenta })
 link("@lsp.type.macro", "@function.macro")
 link("@lsp.type.decorator", "@attribute")
 link("@lsp.type.builtinType", "@type.builtin")
@@ -580,13 +579,13 @@ local fzf = {
     FzfLuaPreviewNormal = { fg = P.fg, bg = P.elevated },
     FzfLuaPreviewBorder = { fg = P.border, bg = P.elevated },
     FzfLuaPreviewTitle = { fg = P.blue },
-    FzfLuaCursor = {fg = P.bg, bg = P.custom_green },--{ fg = P.bg, bg = P.blue },
+    FzfLuaCursor = {fg = P.bg, bg = P.custom_cursor_color },--{ fg = P.bg, bg = P.blue },
     FzfLuaCursorLine = { bg = P.sel },
     FzfLuaCursorLineNr = { fg = P.ln_active, bg = P.sel },
     FzfLuaSearch = { bg = B.search_cur },
     FzfLuaScrollBorderFull = { fg = P.muted },
     FzfLuaScrollFloatFull = { fg = P.muted },
-    FzfLuaHeaderBind = { fg = P.orange },
+    FzfLuaHeaderBind = { fg = P.magenta },
     FzfLuaHeaderText = { fg = P.red },
     FzfLuaBufId = { fg = P.green },
     FzfLuaBufNr = { fg = P.yellow },
@@ -594,7 +593,7 @@ local fzf = {
     FzfLuaBufFlagAlt = { fg = P.blue },
     FzfLuaTabTitle = { fg = P.cyan },
     FzfLuaTabMarker = { fg = P.yellow },
-    FzfLuaLivePrompt = { fg = P.orange },
+    FzfLuaLivePrompt = { fg = P.magenta },
 }
 for name, opts in pairs(fzf) do
     set(name, opts)
@@ -614,12 +613,12 @@ local kinds = {
     Text = P.fg, Method = P.blue, Function = P.blue, Constructor = P.blue,
     Field = P.magenta, Variable = P.fg, Class = P.fg, Interface = P.fg,
     Module = P.fg, Property = P.magenta, Unit = P.cyan, Value = P.cyan,
-    Enum = P.teal, Keyword = P.orange, Snippet = P.green, Color = P.magenta,
-    File = P.fg, Reference = P.fg, Folder = P.blue, EnumMember = P.orange,
+    Enum = P.teal, Keyword = P.magenta, Snippet = P.green, Color = P.magenta,
+    File = P.fg, Reference = P.fg, Folder = P.blue, EnumMember = P.magenta,
     Constant = P.magenta, Struct = P.fg, Event = P.yellow, Operator = P.fg,
     TypeParameter = P.fg, Copilot = P.green, Codeium = P.green, Supermaven = P.green,
     TabNine = P.green, Namespace = P.fg, Package = P.fg, String = P.green,
-    Number = P.cyan, Boolean = P.orange, Array = P.fg, Object = P.fg, Key = P.magenta, Null = P.magenta,
+    Number = P.custom_act_tab_bg, Boolean = P.magenta, Array = P.fg, Object = P.fg, Key = P.magenta, Null = P.magenta,
 }
 for name, color in pairs(kinds) do
     set("CmpItemKind" .. name, { fg = color })
@@ -801,13 +800,13 @@ local oil = {
     OilTypeDir = { fg = P.blue, bold = true },
     OilTypeFile = { fg = P.disabled },
     OilTypeLink = { fg = P.cyan },
-    OilTypeFifo = { fg = P.orange },
+    OilTypeFifo = { fg = P.magenta },
     OilTypeSocket = { fg = P.magenta },
 
     OilSize = { fg = P.green, bold = true },
     OilMtime = { fg = P.blue },
     OilAtime = { fg = P.cyan },
-    OilCtime = { fg = P.orange },
+    OilCtime = { fg = P.magenta },
     OilBirthtime = { fg = P.magenta },
     
     OilWinbarIcon = { fg = P.blue },
@@ -835,7 +834,7 @@ local wk = {
     WhichKeyIconCyan = { fg = P.cyan },
     WhichKeyIconGreen = { fg = P.green },
     WhichKeyIconGrey = { fg = P.muted },
-    WhichKeyIconOrange = { fg = P.orange },
+    WhichKeyIconmagenta = { fg = P.orange },
     WhichKeyIconPurple = { fg = P.magenta },
     WhichKeyIconRed = { fg = P.red },
     WhichKeyIconYellow = { fg = P.yellow },
@@ -878,7 +877,7 @@ set("TinyInlineDiagnosticVirtualTextArrow", { fg = P.disabled })
 -- rainbow-delimiters
 local rainbow = {
     RainbowDelimiterRed = P.red, RainbowDelimiterYellow = P.yellow, RainbowDelimiterBlue = P.blue,
-    RainbowDelimiterOrange = P.orange, RainbowDelimiterGreen = P.green, RainbowDelimiterViolet = P.magenta,
+    RainbowDelimitermagenta = P.orange, RainbowDelimiterGreen = P.green, RainbowDelimiterViolet = P.magenta,
     RainbowDelimiterCyan = P.cyan,
 }
 for name, color in pairs(rainbow) do
@@ -1297,7 +1296,7 @@ package.loaded["islands-dark"] = {
             -- set("SnacksDashboardFooter", { fg = P.muted })
             -- set("SnacksDashboardDir", { fg = P.muted })
             -- set("SnacksDashboardFile", { fg = P.fg })
-            -- set("SnacksDashboardSpecial", { fg = P.orange })
+            -- set("SnacksDashboardSpecial", { fg = P.magenta })
             -- set("SnacksDashboardTitle", { fg = P.blue })
             -- set("SnacksPickerMatch", { fg = P.blue, bold = true })
             -- set("SnacksPickerDir", { fg = P.muted })
@@ -1400,7 +1399,7 @@ package.loaded["islands-dark"] = {
             -- set("NavicIconsClass", { fg = P.fg })
             -- set("NavicIconsInterface", { fg = P.fg })
             -- set("NavicIconsEnum", { fg = P.teal })
-            -- set("NavicIconsKeyword", { fg = P.orange })
+            -- set("NavicIconsKeyword", { fg = P.magenta })
             -- set("NavicIconsConstant", { fg = P.magenta })
 
             -- lazy
@@ -1416,7 +1415,7 @@ package.loaded["islands-dark"] = {
             -- LazyReasonPlugin = { fg = P.blue },
             -- LazyReasonEvent = { fg = P.yellow },
             -- LazyReasonKeys = { fg = P.magenta },
-            -- LazyReasonCmd = { fg = P.orange },
+            -- LazyReasonCmd = { fg = P.magenta },
             -- LazyReasonFt = { fg = P.cyan },
             -- LazyReasonRuntime = { fg = P.green },
             -- LazyReasonSource = { fg = P.cyan },
