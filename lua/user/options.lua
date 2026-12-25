@@ -46,7 +46,8 @@ vim.o.cursorlineopt = "number"
 vim.o.number = true
 vim.o.numberwidth = 2
 vim.opt.shortmess:append("sI")
-vim.o.signcolumn = "yes"
+-- vim.o.signcolumn = "yes"
+vim.o.signcolumn = "auto:1-2"
 vim.o.timeoutlen = 400
 vim.o.wrap = false
 vim.o.linebreak = true
