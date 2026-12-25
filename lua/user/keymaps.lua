@@ -41,8 +41,8 @@ vim.keymap.set("v", "p", '"_dP', { silent = true })
 
 vim.keymap.set("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<CR>==", { desc = "Move line down", silent = true })
 vim.keymap.set("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<CR>==", { desc = "Move line up", silent = true })
-vim.keymap.set("i", "<A-j>", "<C-o><cmd>m .+1<CR><C-o>==", { desc = "Move line down", silent = true })
-vim.keymap.set("i", "<A-k>", "<C-o><cmd>m .-2<CR><C-o>==", { desc = "Move line up", silent = true })
+vim.keymap.set("i", "<A-j>", "<Cmd>m .+1<CR><Cmd>normal! ==<CR>", { desc = "Move line down", silent = true })
+vim.keymap.set("i", "<A-k>", "<Cmd>m .-2<CR><Cmd>normal! ==<CR>", { desc = "Move line up", silent = true })
 vim.keymap.set("v", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<CR>gv=gv", { desc = "Move selection up", silent = true })
 vim.keymap.set("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<CR>gv=gv", { desc = "Move selection down", silent = true })
 
@@ -61,20 +61,29 @@ vim.keymap.set("n", "<leader>to", "<cmd>tabonly<CR>", { silent = true, desc = "r
 -- c-w del left word (builtin)
 -- c-u del all left  (builtin)
 -- c-h del left char (builtin)
--- c-l del right char
--- c-k del right word 
--- c-; del everything to right
 vim.keymap.set("i", "<C-l>", "<Del>", { silent = true })
-vim.keymap.set("i", "<C-k>", "<C-o>dw", { silent = true })
-vim.keymap.set("i", "<C-;>", "<C-o>D", { silent = true })
-vim.keymap.set("i", "<C-a>", "<C-o>I", { silent = true })
-vim.keymap.set("i", "<C-e>", "<C-o>g_<Right>", { silent = true })
+vim.keymap.set("i", "<C-k>", "<Cmd>normal! dw<CR>", { silent = true })
+vim.keymap.set("i", "<C-;>", "<Cmd>normal! D<CR><End>", { silent = true }) -- "_ before a command means dont copy it into register
+vim.keymap.set("i", "<C-a>", "<Cmd>normal! <Home><CR>", { silent = true })
+vim.keymap.set("i", "<C-e>", "<Cmd>normal! g_<CR><Right>", { silent = true })
 vim.keymap.set("i", "<A-b>", "<C-Left>", { silent = true })
 vim.keymap.set("i", "<A-f>", "<C-Right>", { silent = true })
 vim.keymap.set("i", "<C-b>", "<Left>", { silent = true })
 vim.keymap.set("i", "<C-f>", "<Right>", { silent = true })
 vim.keymap.set("i", "<C-n>", "<Down>", { silent = true })
 vim.keymap.set("i", "<C-p>", "<Up>", { silent = true })
+
+vim.keymap.set("i", "<C-o>", "<Cmd>normal! <C-o><CR>", { desc = "Jump back" })
+vim.keymap.set("i", "<C-i>", "<Cmd>normal! 1<C-i><CR>", { desc = "Jump forward" })
+
+-- normal! and other modes allows you to execute a command without exiting current mode
+-- vim.keymap.set("i", "<C-S-e>", "<Cmd>normal! 5<C-e><CR>", { silent = true })
+-- vim.keymap.set("i", "<C-S-y>", "<Cmd>normal! 5<C-y><CR>", { silent = true })
+--
+-- there is also builtin c-x c-e/c-y but it leaves you under c-x submode, its not a problem since you usually start
+-- typing something which exits this submode, but this keymap is better
+vim.keymap.set("i", "<C-S-e>", "<C-x><C-e><C-e><C-e><C-e><C-e>")
+vim.keymap.set("i", "<C-S-y>", "<C-x><C-y><C-y><C-y><C-y><C-y>")
 
 vim.keymap.set("n", "<C-e>", "5<C-e>", { silent = true, desc = "" })
 vim.keymap.set("n", "<C-y>", "5<C-y>", { silent = true, desc = "" })         
